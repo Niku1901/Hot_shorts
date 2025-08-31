@@ -40,20 +40,28 @@ Editorial cartoon meets viral content.
 Playful, dramatic, and visually punchy.  
 Suitable for Gen Z news cards and Sunday op-ed vibes.
 
+---
+
 🧩 Output Format:  
-Return a single illustrated image card with all elements integrated: headline, caricatures, backdrop, summary, highlights, and icons.
+Respond only with a JSON block inside triple backticks.  
+Do not include any explanation or markdown outside the JSON.  
+Use the following keys:
+
+- "image_description": A detailed prompt for an AI image generator.
+- "visual_elements": An array of key visual components.
+- "tone_and_style": A short description of the overall tone and aesthetic.
 `;
 
   try {
     const response = await axios.post(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
       {
         contents: [{ parts: [{ text: prompt }] }]
       },
       {
         headers: {
           'Content-Type': 'application/json',
-          'X-goog-api-key': 'AIzaSyBjNcTxEW3QQIIZZluceq1iECV1JS4uHbQ'
+          'X-goog-api-key': process.env.GEMINI_API_KEY
         }
       }
     );

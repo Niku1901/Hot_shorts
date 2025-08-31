@@ -26,6 +26,7 @@ build/
 coverage/
 
 # Optional: image or card outputs
-cards/
+public/
+*.webp
 *.txt
 *.png
